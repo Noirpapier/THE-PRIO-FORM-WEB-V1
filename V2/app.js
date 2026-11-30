@@ -6,13 +6,13 @@ const track = document.querySelector("[data-case-track]");
 const title = document.querySelector("[data-case-title]");
 const closeButton = document.querySelector("[data-case-close]");
 const rotatingWord = document.querySelector("[data-rotating-word]");
-const rotatingWords = ["REAL", "HAPPEN", "BETTER", "LAST", "MATTER", "UNIQUE"];
+const rotatingWords = ["REALES", "POSIBLES", "MEJORES", "DURADERAS", "RELEVANTES", "ÚNICAS"];
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const siteSeo = {
-  title: "The Prio Form | Branding, Visual Identity, Packaging & Web Design",
+  title: "The Prio Form | Branding, identidad visual, packaging y diseño web",
   description:
-    "The Prio Form is an independent branding studio creating brand strategy, visual identity, packaging and web design for ambitious businesses.",
+    "The Prio Form es un estudio independiente de branding que crea estrategia, identidad visual, packaging y diseño web para marcas ambiciosas.",
   image: "/contact-prio-form.png",
 };
 
@@ -22,9 +22,9 @@ const cases = {
   objet: {
     title: "OBJET",
     cover: "/casos/objet/PORTADA.jpg",
-    seoTitle: "OBJET Brand Identity & E-commerce Case Study | The Prio Form",
+    seoTitle: "OBJET | Identidad visual y e-commerce | The Prio Form",
     seoDescription:
-      "Brand strategy, visual identity and e-commerce design for OBJET, a contemporary interior design destination.",
+      "Estrategia de marca, identidad visual y diseño de e-commerce para OBJET, una propuesta contemporánea de diseño de interiores.",
     images: [
       "/casos/objet/OBJET_TPF-01.jpg",
       "/casos/objet/OBJET_TPF-02.jpg",
@@ -49,9 +49,9 @@ const cases = {
   stenox: {
     title: "STENOX",
     cover: "/STENOX_PORTADA_CROP.jpg",
-    seoTitle: "STENOX Fintech Branding Case Study | The Prio Form",
+    seoTitle: "STENOX | Branding para fintech | The Prio Form",
     seoDescription:
-      "Brand strategy, visual identity and digital direction for STENOX, a modern investment platform.",
+      "Estrategia de marca, identidad visual y dirección digital para STENOX, una plataforma moderna de inversión.",
     images: [
       "/STENOX_WEB-01.jpg",
       "/STENOX_WEB-02.jpg",
@@ -72,9 +72,9 @@ const cases = {
   vasca: {
     title: "VASCA",
     cover: "/casos/vasca/VASCA_TPF-01.jpg",
-    seoTitle: "VASCA Food Branding & Packaging Case Study | The Prio Form",
+    seoTitle: "VASCA | Branding y packaging gastronómico | The Prio Form",
     seoDescription:
-      "Brand strategy, visual identity and packaging design for VASCA, a contemporary Basque cheesecake brand.",
+      "Estrategia de marca, identidad visual y diseño de packaging para VASCA, una marca contemporánea de pastelería vasca.",
     images: [
       "/casos/vasca/VASCA_TPF-01.jpg",
       "/casos/vasca/VASCA_TPF-02.jpg",
@@ -99,9 +99,9 @@ const cases = {
   punch: {
     title: "PUNCH",
     cover: "/casos/punch/PUNCH_TPF-01.jpg",
-    seoTitle: "PUNCH Cold Brew Branding & Packaging Case Study | The Prio Form",
+    seoTitle: "PUNCH | Branding y packaging para cold brew | The Prio Form",
     seoDescription:
-      "Brand strategy, visual identity and packaging design for PUNCH, a bold cold brew coffee brand.",
+      "Estrategia de marca, identidad visual y diseño de packaging para PUNCH, una marca de cold brew con una actitud directa y enérgica.",
     images: [
       "/casos/punch/PUNCH_TPF-01.jpg",
       "/casos/punch/PUNCH_TPF-02.jpg",
@@ -122,9 +122,9 @@ const cases = {
   perrinos: {
     title: "PERRINOS",
     cover: "/casos/perrinos/PERRINOS_TPF-01.jpg",
-    seoTitle: "PERRINOS Hospitality Branding Case Study | The Prio Form",
+    seoTitle: "PERRINOS | Branding para hotel y spa canino | The Prio Form",
     seoDescription:
-      "Brand strategy, visual identity and experience design for PERRINOS, a hotel and spa for dogs.",
+      "Estrategia de marca, identidad visual y diseño de experiencia para PERRINOS, un hotel y spa para perros.",
     images: [
       "/casos/perrinos/PERRINOS_TPF-01.jpg",
       "/casos/perrinos/PERRINOS_TPF-02.jpg",
@@ -148,9 +148,9 @@ const cases = {
   brutta: {
     title: "BRUTTA",
     cover: "/casos/brutta/BRUTTA_TPF-17.jpg",
-    seoTitle: "BRUTTA Food Branding Case Study | The Prio Form",
+    seoTitle: "BRUTTA | Branding gastronómico | The Prio Form",
     seoDescription:
-      "Naming, brand strategy and visual identity for BRUTTA, a focaccia sandwich concept with a bold point of view.",
+      "Naming, estrategia de marca e identidad visual para BRUTTA, una propuesta de sándwiches de focaccia con una mirada propia.",
     images: [
       "/casos/brutta/BRUTTA_TPF-01.jpg",
       "/casos/brutta/BRUTTA_TPF-02.jpg",
@@ -174,9 +174,9 @@ const cases = {
   agba: {
     title: "AGBA",
     cover: "/casos/agba/PORTADA.jpg",
-    seoTitle: "AGBA Brand Identity Case Study | The Prio Form",
+    seoTitle: "AGBA | Identidad visual y estrategia de marca | The Prio Form",
     seoDescription:
-      "Brand strategy, visual identity and campaign design for AGBA.",
+      "Estrategia de marca, identidad visual y diseño de campaña para AGBA.",
     images: [
       "/casos/agba/AGBA_TPF-01.jpg",
       "/casos/agba/AGBA_TPF-02.jpg",
@@ -228,7 +228,7 @@ function updateSeo(caseId = null) {
   setMetaContent('meta[property="og:description"]', pageDescription);
   setMetaContent('meta[property="og:url"]', pageUrl);
   setMetaContent('meta[property="og:image"]', pageImage);
-  setMetaContent('meta[property="og:image:alt"]', item ? `${item.title} case study` : "The Prio Form branding studio");
+  setMetaContent('meta[property="og:image:alt"]', item ? `Caso de estudio ${item.title}` : "Estudio de branding The Prio Form");
   setMetaContent('meta[name="twitter:title"]', pageTitle);
   setMetaContent('meta[name="twitter:description"]', pageDescription);
   setMetaContent('meta[name="twitter:image"]', pageImage);
@@ -292,7 +292,7 @@ function createOtherProjects(currentCaseId) {
   section.className = "other-projects";
 
   const heading = document.createElement("h2");
-  heading.textContent = "OTHER PROJECTS";
+  heading.textContent = "OTROS PROYECTOS";
 
   const grid = document.createElement("div");
   grid.className = "other-projects-grid";
@@ -301,14 +301,14 @@ function createOtherProjects(currentCaseId) {
     const button = document.createElement("a");
     button.className = "other-project-card";
     button.href = getCaseUrl(caseId);
-    button.setAttribute("aria-label", `Open ${item.title}`);
+    button.setAttribute("aria-label", `Abrir ${item.title}`);
     button.addEventListener("click", (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       openCase(caseId);
     });
 
-    const image = createCaseImage(item.cover, `${item.title} case cover`);
+    const image = createCaseImage(item.cover, `Portada del caso ${item.title}`);
 
     button.append(image);
     grid.append(button);
@@ -532,7 +532,7 @@ function openCase(caseId, updateUrl = true) {
 
   title.textContent = item.title;
   const detailMedia = item.images.map((media, index) =>
-    createCaseMedia(media, `${item.title} detail ${index + 1}`, index === 0 ? "eager" : "lazy"),
+    createCaseMedia(media, `${item.title}, detalle ${index + 1}`, index === 0 ? "eager" : "lazy"),
   );
   const otherProjects = createOtherProjects(caseId);
 

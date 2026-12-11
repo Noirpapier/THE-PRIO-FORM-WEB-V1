@@ -1,10 +1,14 @@
 import { trackPageView } from "./analytics.js";
+import { articles } from "./articles.js";
 
 const header = document.querySelector("[data-header]");
 const modal = document.querySelector("[data-case-modal]");
 const track = document.querySelector("[data-case-track]");
 const title = document.querySelector("[data-case-title]");
 const closeButton = document.querySelector("[data-case-close]");
+const articlePage = document.querySelector("[data-article-page]");
+const articleContent = document.querySelector("[data-article-content]");
+const articleCloseButton = document.querySelector("[data-article-close]");
 const rotatingWord = document.querySelector("[data-rotating-word]");
 const rotatingWords = ["REALES", "POSIBLES", "MEJORES", "DURADERAS", "RELEVANTES", "ÚNICAS"];
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -236,6 +240,32 @@ function updateSeo(caseId = null) {
   trackPageView(`${window.location.pathname}${window.location.search}`, pageTitle);
 }
 
+function updateArticleSeo(article) {
+  if (!article) {
+    updateSeo();
+    return;
+  }
+
+  const url = new URL("https://www.weareprio.com/");
+  url.searchParams.set("article", article.number);
+  const pageTitle = `${article.title} | The Prio Form`;
+  const pageImage = new URL(article.cover, url.origin).href;
+
+  document.title = pageTitle;
+  document.querySelector('link[rel="canonical"]')?.setAttribute("href", url.href);
+  setMetaContent('meta[name="description"]', article.summary);
+  setMetaContent('meta[property="og:title"]', pageTitle);
+  setMetaContent('meta[property="og:description"]', article.summary);
+  setMetaContent('meta[property="og:url"]', url.href);
+  setMetaContent('meta[property="og:image"]', pageImage);
+  setMetaContent('meta[property="og:image:alt"]', `Portada de ${article.title}`);
+  setMetaContent('meta[name="twitter:title"]', pageTitle);
+  setMetaContent('meta[name="twitter:description"]', article.summary);
+  setMetaContent('meta[name="twitter:image"]', pageImage);
+
+  trackPageView(`${window.location.pathname}${window.location.search}`, pageTitle);
+}
+
 function createCaseImage(src, alt, loading = "lazy") {
   const image = document.createElement("img");
   image.src = src;
@@ -318,6 +348,45 @@ function createOtherProjects(currentCaseId) {
   return section;
 }
 
+function renderArticles() {
+  const list = document.querySelector("[data-articles-list]");
+  if (!list) return;
+
+  const entries = articles.map((article) => {
+    const entry = document.createElement("a");
+    entry.className = "article-entry";
+    entry.href = getArticleUrl(article.number);
+    entry.dataset.articleTrigger = article.number;
+    entry.setAttribute("aria-label", `Leer ${article.title}`);
+
+    const number = document.createElement("span");
+    number.className = "article-number";
+    number.textContent = article.number;
+
+    const copy = document.createElement("span");
+    copy.className = "article-copy";
+
+    const articleTitle = document.createElement("span");
+    articleTitle.className = "article-title";
+    articleTitle.textContent = article.title;
+
+    const summaryCopy = document.createElement("span");
+    summaryCopy.className = "article-summary";
+    summaryCopy.textContent = article.summary;
+
+    copy.append(articleTitle, summaryCopy);
+    entry.append(number, copy);
+    entry.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openArticle(article.number);
+    });
+    return entry;
+  });
+
+  list.replaceChildren(...entries);
+}
+
 const motionObserver = prefersReducedMotion.matches
   ? null
   : new IntersectionObserver(
@@ -337,7 +406,7 @@ const motionObserver = prefersReducedMotion.matches
 
 function observeMotionElements(root = document) {
   const elements = root.querySelectorAll(
-    ".case-row, .profile-text, .portrait-pair, .method .section-heading, .method-grid > div, .method-services > span, .contact-image, .contact-copy, .other-projects h2, .other-project-card",
+    ".case-row, .profile-text, .portrait-pair, .method .section-heading, .method-grid > div, .method-services > span, .articles .section-heading, .article-entry, .contact-image, .contact-copy, .other-projects h2, .other-project-card",
   );
 
   elements.forEach((element, index) => {
@@ -487,7 +556,7 @@ function setupCustomCursor() {
   });
 
   document.addEventListener("pointerover", (event) => {
-    cursor.classList.toggle("is-active", Boolean(event.target.closest("a, button, .case-row")));
+    cursor.classList.toggle("is-active", Boolean(event.target.closest("a, button, .case-row, .article-entry")));
   });
 
   document.addEventListener("mouseleave", () => cursor.classList.remove("is-visible"));
@@ -500,6 +569,15 @@ function syncHeader() {
 function getCaseUrl(caseId) {
   const url = new URL(window.location.href);
   url.searchParams.set("case", caseId);
+  url.searchParams.delete("article");
+  url.hash = "";
+  return url;
+}
+
+function getArticleUrl(articleNumber) {
+  const url = new URL(window.location.href);
+  url.searchParams.set("article", articleNumber);
+  url.searchParams.delete("case");
   url.hash = "";
   return url;
 }
@@ -510,14 +588,107 @@ function getCurrentCaseId() {
   return cases[caseId] ? caseId : null;
 }
 
+function getCurrentArticleNumber() {
+  const params = new URLSearchParams(window.location.search);
+  const articleNumber = params.get("article");
+  return articles.some((article) => article.number === articleNumber) ? articleNumber : null;
+}
+
 function setCaseUrl(caseId) {
   window.history.pushState({ caseId }, "", getCaseUrl(caseId));
+}
+
+function setArticleUrl(articleNumber) {
+  window.history.pushState({ articleNumber }, "", getArticleUrl(articleNumber));
 }
 
 function clearCaseUrl() {
   const url = new URL(window.location.href);
   url.searchParams.delete("case");
   window.history.pushState({}, "", url);
+}
+
+function clearArticleUrl() {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("article");
+  url.hash = "articles";
+  window.history.pushState({}, "", url);
+}
+
+function buildArticlePage(article) {
+  const fragment = document.createDocumentFragment();
+
+  const hero = document.createElement("header");
+  hero.className = "article-page-hero";
+
+  const heading = document.createElement("h1");
+  heading.textContent = article.title;
+
+  const dek = document.createElement("p");
+  dek.className = "article-page-summary";
+  dek.textContent = article.summary;
+
+  hero.append(heading, dek);
+
+  const figure = document.createElement("figure");
+  figure.className = "article-page-cover";
+  const image = document.createElement("img");
+  image.src = article.cover;
+  image.alt = `Portada de ${article.title}`;
+  image.loading = "eager";
+  figure.append(image);
+
+  const body = document.createElement("div");
+  body.className = "article-page-body";
+
+  article.sections.forEach((section) => {
+    const block = document.createElement("section");
+    block.className = "article-page-section";
+
+    const sectionCopy = document.createElement("div");
+    const sectionHeading = document.createElement("h2");
+    sectionHeading.textContent = section.heading;
+    sectionCopy.append(sectionHeading);
+
+    section.paragraphs.forEach((paragraph) => {
+      const copy = document.createElement("p");
+      copy.textContent = paragraph;
+      sectionCopy.append(copy);
+    });
+
+    block.append(sectionCopy);
+    body.append(block);
+  });
+
+  fragment.append(hero, figure, body);
+  return fragment;
+}
+
+function openArticle(articleNumber, updateUrl = true) {
+  const article = articles.find((item) => item.number === articleNumber);
+  if (!article || !articlePage || !articleContent) return;
+
+  if (updateUrl) {
+    setArticleUrl(articleNumber);
+  }
+
+  articleContent.replaceChildren(buildArticlePage(article));
+  articlePage.classList.add("is-open");
+  articlePage.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open", "article-open");
+  articlePage.scrollTop = 0;
+  updateArticleSeo(article);
+}
+
+function closeArticle() {
+  if (!articlePage || !articleContent) return;
+  articlePage.classList.remove("is-open");
+  articlePage.setAttribute("aria-hidden", "true");
+  articleContent.replaceChildren();
+  document.body.classList.remove("modal-open", "article-open");
+  clearArticleUrl();
+  updateSeo();
+  window.requestAnimationFrame(() => document.querySelector("#articles")?.scrollIntoView());
 }
 
 function openCase(caseId, updateUrl = true) {
@@ -563,11 +734,25 @@ document.querySelectorAll("[data-case-trigger]").forEach((trigger) => {
 });
 
 closeButton.addEventListener("click", closeCase);
+articleCloseButton?.addEventListener("click", closeArticle);
 
 window.addEventListener("popstate", () => {
+  const articleNumber = getCurrentArticleNumber();
   const caseId = getCurrentCaseId();
 
+  if (articleNumber) {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    track.replaceChildren();
+    openArticle(articleNumber, false);
+    return;
+  }
+
   if (caseId) {
+    document.body.classList.remove("article-open");
+    articlePage?.classList.remove("is-open");
+    articlePage?.setAttribute("aria-hidden", "true");
+    articleContent?.replaceChildren();
     openCase(caseId, false);
     return;
   }
@@ -575,24 +760,34 @@ window.addEventListener("popstate", () => {
   modal.classList.remove("is-open");
   modal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("modal-open");
+  document.body.classList.remove("article-open");
   track.replaceChildren();
+  articlePage?.classList.remove("is-open");
+  articlePage?.setAttribute("aria-hidden", "true");
+  articleContent?.replaceChildren();
   updateSeo();
 });
 
 window.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && modal.classList.contains("is-open")) {
+  if (event.key === "Escape" && articlePage?.classList.contains("is-open")) {
+    closeArticle();
+  } else if (event.key === "Escape" && modal.classList.contains("is-open")) {
     closeCase();
   }
 });
 
 window.addEventListener("scroll", syncHeader, { passive: true });
 syncHeader();
+renderArticles();
 observeMotionElements();
 setupScrollWriting();
 setupCustomCursor();
 
+const initialArticleNumber = getCurrentArticleNumber();
 const initialCaseId = getCurrentCaseId();
-if (initialCaseId) {
+if (initialArticleNumber) {
+  openArticle(initialArticleNumber, false);
+} else if (initialCaseId) {
   openCase(initialCaseId, false);
 } else {
   updateSeo();

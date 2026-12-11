@@ -6,6 +6,8 @@ const modal = document.querySelector("[data-case-modal]");
 const track = document.querySelector("[data-case-track]");
 const title = document.querySelector("[data-case-title]");
 const closeButton = document.querySelector("[data-case-close]");
+const articlesPage = document.querySelector("[data-articles-page]");
+const articlesCloseButton = document.querySelector("[data-articles-close]");
 const articlePage = document.querySelector("[data-article-page]");
 const articleContent = document.querySelector("[data-article-content]");
 const articleCloseButton = document.querySelector("[data-article-close]");
@@ -261,6 +263,29 @@ function updateArticleSeo(article) {
   setMetaContent('meta[property="og:image:alt"]', `Portada de ${article.title}`);
   setMetaContent('meta[name="twitter:title"]', pageTitle);
   setMetaContent('meta[name="twitter:description"]', article.summary);
+  setMetaContent('meta[name="twitter:image"]', pageImage);
+
+  trackPageView(`${window.location.pathname}${window.location.search}`, pageTitle);
+}
+
+function updateArticlesSeo() {
+  const url = new URL("https://www.weareprio.com/");
+  url.searchParams.set("articles", "all");
+  const pageTitle = "Artículos | The Prio Form";
+  const pageDescription =
+    "Ideas sobre estrategia, identidad y sistemas de marca escritas por The Prio Form.";
+  const pageImage = new URL(siteSeo.image, url.origin).href;
+
+  document.title = pageTitle;
+  document.querySelector('link[rel="canonical"]')?.setAttribute("href", url.href);
+  setMetaContent('meta[name="description"]', pageDescription);
+  setMetaContent('meta[property="og:title"]', pageTitle);
+  setMetaContent('meta[property="og:description"]', pageDescription);
+  setMetaContent('meta[property="og:url"]', url.href);
+  setMetaContent('meta[property="og:image"]', pageImage);
+  setMetaContent('meta[property="og:image:alt"]', "Artículos de The Prio Form");
+  setMetaContent('meta[name="twitter:title"]', pageTitle);
+  setMetaContent('meta[name="twitter:description"]', pageDescription);
   setMetaContent('meta[name="twitter:image"]', pageImage);
 
   trackPageView(`${window.location.pathname}${window.location.search}`, pageTitle);
@@ -570,6 +595,7 @@ function getCaseUrl(caseId) {
   const url = new URL(window.location.href);
   url.searchParams.set("case", caseId);
   url.searchParams.delete("article");
+  url.searchParams.delete("articles");
   url.hash = "";
   return url;
 }
@@ -578,6 +604,16 @@ function getArticleUrl(articleNumber) {
   const url = new URL(window.location.href);
   url.searchParams.set("article", articleNumber);
   url.searchParams.delete("case");
+  url.searchParams.delete("articles");
+  url.hash = "";
+  return url;
+}
+
+function getArticlesUrl() {
+  const url = new URL(window.location.href);
+  url.searchParams.set("articles", "all");
+  url.searchParams.delete("case");
+  url.searchParams.delete("article");
   url.hash = "";
   return url;
 }
@@ -594,12 +630,21 @@ function getCurrentArticleNumber() {
   return articles.some((article) => article.number === articleNumber) ? articleNumber : null;
 }
 
+function isArticlesIndexOpen() {
+  const params = new URLSearchParams(window.location.search);
+  return params.get("articles") === "all";
+}
+
 function setCaseUrl(caseId) {
   window.history.pushState({ caseId }, "", getCaseUrl(caseId));
 }
 
 function setArticleUrl(articleNumber) {
   window.history.pushState({ articleNumber }, "", getArticleUrl(articleNumber));
+}
+
+function setArticlesUrl() {
+  window.history.pushState({ articles: true }, "", getArticlesUrl());
 }
 
 function clearCaseUrl() {
@@ -611,7 +656,16 @@ function clearCaseUrl() {
 function clearArticleUrl() {
   const url = new URL(window.location.href);
   url.searchParams.delete("article");
-  url.hash = "articles";
+  url.searchParams.set("articles", "all");
+  url.hash = "";
+  window.history.pushState({}, "", url);
+}
+
+function clearArticlesUrl() {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("articles");
+  url.searchParams.delete("article");
+  url.hash = "";
   window.history.pushState({}, "", url);
 }
 
@@ -664,6 +718,37 @@ function buildArticlePage(article) {
   return fragment;
 }
 
+function openArticlesIndex(updateUrl = true) {
+  if (!articlesPage) return;
+
+  if (updateUrl) {
+    setArticlesUrl();
+  }
+
+  modal.classList.remove("is-open");
+  modal.setAttribute("aria-hidden", "true");
+  track.replaceChildren();
+  articlePage?.classList.remove("is-open");
+  articlePage?.setAttribute("aria-hidden", "true");
+  articleContent?.replaceChildren();
+  articlesPage.classList.add("is-open");
+  articlesPage.setAttribute("aria-hidden", "false");
+  document.body.classList.remove("article-open");
+  document.body.classList.add("modal-open", "articles-open");
+  articlesPage.scrollTop = 0;
+  observeMotionElements(articlesPage);
+  updateArticlesSeo();
+}
+
+function closeArticlesIndex() {
+  if (!articlesPage) return;
+  articlesPage.classList.remove("is-open");
+  articlesPage.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open", "articles-open");
+  clearArticlesUrl();
+  updateSeo();
+}
+
 function openArticle(articleNumber, updateUrl = true) {
   const article = articles.find((item) => item.number === articleNumber);
   if (!article || !articlePage || !articleContent) return;
@@ -672,9 +757,12 @@ function openArticle(articleNumber, updateUrl = true) {
     setArticleUrl(articleNumber);
   }
 
+  articlesPage?.classList.remove("is-open");
+  articlesPage?.setAttribute("aria-hidden", "true");
   articleContent.replaceChildren(buildArticlePage(article));
   articlePage.classList.add("is-open");
   articlePage.setAttribute("aria-hidden", "false");
+  document.body.classList.remove("articles-open");
   document.body.classList.add("modal-open", "article-open");
   articlePage.scrollTop = 0;
   updateArticleSeo(article);
@@ -685,10 +773,9 @@ function closeArticle() {
   articlePage.classList.remove("is-open");
   articlePage.setAttribute("aria-hidden", "true");
   articleContent.replaceChildren();
-  document.body.classList.remove("modal-open", "article-open");
+  document.body.classList.remove("article-open");
   clearArticleUrl();
-  updateSeo();
-  window.requestAnimationFrame(() => document.querySelector("#articles")?.scrollIntoView());
+  openArticlesIndex(false);
 }
 
 function openCase(caseId, updateUrl = true) {
@@ -733,11 +820,21 @@ document.querySelectorAll("[data-case-trigger]").forEach((trigger) => {
   });
 });
 
+document.querySelectorAll("[data-articles-trigger]").forEach((trigger) => {
+  trigger.addEventListener("click", (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openArticlesIndex();
+  });
+});
+
 closeButton.addEventListener("click", closeCase);
+articlesCloseButton?.addEventListener("click", closeArticlesIndex);
 articleCloseButton?.addEventListener("click", closeArticle);
 
 window.addEventListener("popstate", () => {
   const articleNumber = getCurrentArticleNumber();
+  const articlesIndexOpen = isArticlesIndexOpen();
   const caseId = getCurrentCaseId();
 
   if (articleNumber) {
@@ -748,8 +845,15 @@ window.addEventListener("popstate", () => {
     return;
   }
 
+  if (articlesIndexOpen) {
+    openArticlesIndex(false);
+    return;
+  }
+
   if (caseId) {
-    document.body.classList.remove("article-open");
+    document.body.classList.remove("article-open", "articles-open");
+    articlesPage?.classList.remove("is-open");
+    articlesPage?.setAttribute("aria-hidden", "true");
     articlePage?.classList.remove("is-open");
     articlePage?.setAttribute("aria-hidden", "true");
     articleContent?.replaceChildren();
@@ -760,8 +864,10 @@ window.addEventListener("popstate", () => {
   modal.classList.remove("is-open");
   modal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("modal-open");
-  document.body.classList.remove("article-open");
+  document.body.classList.remove("article-open", "articles-open");
   track.replaceChildren();
+  articlesPage?.classList.remove("is-open");
+  articlesPage?.setAttribute("aria-hidden", "true");
   articlePage?.classList.remove("is-open");
   articlePage?.setAttribute("aria-hidden", "true");
   articleContent?.replaceChildren();
@@ -771,6 +877,8 @@ window.addEventListener("popstate", () => {
 window.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && articlePage?.classList.contains("is-open")) {
     closeArticle();
+  } else if (event.key === "Escape" && articlesPage?.classList.contains("is-open")) {
+    closeArticlesIndex();
   } else if (event.key === "Escape" && modal.classList.contains("is-open")) {
     closeCase();
   }
@@ -784,9 +892,12 @@ setupScrollWriting();
 setupCustomCursor();
 
 const initialArticleNumber = getCurrentArticleNumber();
+const initialArticlesIndexOpen = isArticlesIndexOpen();
 const initialCaseId = getCurrentCaseId();
 if (initialArticleNumber) {
   openArticle(initialArticleNumber, false);
+} else if (initialArticlesIndexOpen) {
+  openArticlesIndex(false);
 } else if (initialCaseId) {
   openCase(initialCaseId, false);
 } else {

@@ -81,7 +81,7 @@
         <a href="#cases">Proyectos</a>
         <a href="#profile">Perfil</a>
         <a href="#method">Método</a>
-        <a href="#articles">Artículos</a>
+        <a href="?articles=all" data-articles-trigger>Artículos</a>
         <a href="#contact">Contacto</a>
       </nav>
     </header>
@@ -99,6 +99,20 @@
             CONVERTIMOS LA AMBICIÓN EN UN SISTEMA QUE SE VE, SE USA Y SE RECUERDA.
           </p>
         </div>
+      </section>
+
+      <section class="home-reel" aria-label="Reel de The Prio Form">
+        <video
+          src="/media/home-reel-2026.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          disablepictureinpicture
+          disableremoteplayback
+          aria-hidden="true"
+        ></video>
       </section>
 
       <section id="cases" class="cases" aria-label="Proyectos">
@@ -232,13 +246,6 @@
         </div>
       </section>
 
-      <section id="articles" class="articles" aria-label="Artículos de The Prio Form">
-        <div class="section-heading">
-          <p>Artículos</p>
-        </div>
-        <div class="articles-list" data-articles-list></div>
-      </section>
-
       <section id="contact" class="contact" aria-label="Contacto">
         <div class="contact-image">
           <img
@@ -283,6 +290,19 @@
         <button type="button" data-case-close>Cerrar</button>
       </div>
       <div class="case-modal-track" data-case-track></div>
+    </aside>
+
+    <aside class="articles-page" aria-hidden="true" data-articles-page>
+      <div class="article-page-bar">
+        <p>THE PRIO ARCHIVES</p>
+        <button type="button" data-articles-close>Volver al inicio</button>
+      </div>
+      <section class="articles" aria-label="Artículos de The Prio Form">
+        <div class="section-heading">
+          <p>Artículos</p>
+        </div>
+        <div class="articles-list" data-articles-list></div>
+      </section>
     </aside>
 
     <aside class="article-page" aria-hidden="true" data-article-page>

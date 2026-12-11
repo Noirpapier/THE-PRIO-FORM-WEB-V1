@@ -80,7 +80,8 @@ body.modal-open {
   overflow: hidden;
 }
 
-body.article-open .site-header {
+body.article-open .site-header,
+body.articles-open .site-header {
   display: none;
 }
 
@@ -107,12 +108,11 @@ img {
   justify-content: space-between;
   gap: 24px;
   padding: 22px clamp(20px, 3vw, 48px);
-  transition: background 240ms ease, border-color 240ms ease;
+  transition: background 240ms ease;
 }
 
 .site-header.is-scrolled {
   background: rgba(245, 245, 240, 0.88);
-  border-bottom: 1px solid var(--line);
   backdrop-filter: blur(16px);
 }
 
@@ -144,7 +144,6 @@ img {
   gap: clamp(28px, 5vw, 72px);
   overflow: hidden;
   padding: 108px clamp(20px, 3vw, 48px) 30px;
-  border-bottom: 1px solid var(--line);
 }
 
 .hero-glow {
@@ -162,6 +161,22 @@ img {
   filter: blur(64px);
   pointer-events: none;
   animation: glowFloat 12s ease-in-out infinite;
+}
+
+.home-reel {
+  width: 100%;
+  overflow: hidden;
+  background: var(--deep);
+  line-height: 0;
+}
+
+.home-reel video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  pointer-events: none;
 }
 
 @keyframes glowFloat {
@@ -366,7 +381,6 @@ img {
   align-items: end;
   max-width: var(--max);
   margin: 0 auto;
-  border-top: 1px solid var(--line);
 }
 
 .profile h2 {
@@ -498,7 +512,6 @@ img {
 
 .articles {
   background: var(--bg);
-  scroll-margin-top: 88px;
 }
 
 .articles .section-heading {
@@ -565,19 +578,34 @@ img {
   color: var(--accent);
 }
 
+.articles-page,
 .article-page {
   position: fixed;
   inset: 0;
-  z-index: 120;
   display: none;
   overflow-y: auto;
   background: var(--bg);
   color: var(--text);
 }
 
+.articles-page {
+  z-index: 110;
+}
+
+.article-page {
+  z-index: 120;
+}
+
+.articles-page.is-open,
 .article-page.is-open {
   display: block;
   animation: articlePageIn 420ms cubic-bezier(0.2, 0.72, 0.2, 1) both;
+}
+
+.articles-page .articles {
+  min-height: 100%;
+  padding-top: clamp(88px, 12vw, 190px);
+  padding-bottom: clamp(88px, 12vw, 190px);
 }
 
 @keyframes articlePageIn {
@@ -704,7 +732,6 @@ img {
   gap: clamp(28px, 6vw, 96px);
   justify-items: center;
   text-align: center;
-  border-top: 1px solid var(--line);
 }
 
 .contact-image {
@@ -1089,6 +1116,7 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .articles-page.is-open,
   .article-page.is-open {
     animation: none;
   }

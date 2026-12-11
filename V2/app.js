@@ -587,6 +587,33 @@ function setupCustomCursor() {
   document.addEventListener("mouseleave", () => cursor.classList.remove("is-visible"));
 }
 
+function setupHomeReel() {
+  const reel = document.querySelector(".home-reel video");
+  if (!reel) return;
+
+  reel.muted = true;
+  reel.defaultMuted = true;
+  reel.loop = true;
+  reel.playsInline = true;
+
+  function ensurePlayback() {
+    if (!reel.paused) return;
+    reel.play().catch(() => {});
+  }
+
+  reel.addEventListener("canplay", ensurePlayback);
+  reel.addEventListener("pause", () => {
+    if (!document.hidden && !reel.ended) {
+      window.requestAnimationFrame(ensurePlayback);
+    }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) ensurePlayback();
+  });
+  window.addEventListener("focus", ensurePlayback);
+  ensurePlayback();
+}
+
 function syncHeader() {
   header.classList.toggle("is-scrolled", window.scrollY > 24);
 }
@@ -890,6 +917,7 @@ renderArticles();
 observeMotionElements();
 setupScrollWriting();
 setupCustomCursor();
+setupHomeReel();
 
 const initialArticleNumber = getCurrentArticleNumber();
 const initialArticlesIndexOpen = isArticlesIndexOpen();

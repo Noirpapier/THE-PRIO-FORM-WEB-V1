@@ -2,17 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
   "redirects": [
-    { "source": "/", "has": [{ "type": "query", "key": "case", "value": "agba" }], "destination": "/casos/agba/", "permanent": true, "preserveQueryParams": false },
-    { "source": "/", "has": [{ "type": "query", "key": "case", "value": "objet" }], "destination": "/casos/objet/", "permanent": true, "preserveQueryParams": false },
-    { "source": "/", "has": [{ "type": "query", "key": "case", "value": "stenox" }], "destination": "/casos/stenox/", "permanent": true, "preserveQueryParams": false },
-    { "source": "/", "has": [{ "type": "query", "key": "case", "value": "perrinos" }], "destination": "/casos/perrinos/", "permanent": true, "preserveQueryParams": false },
-    { "source": "/", "has": [{ "type": "query", "key": "case", "value": "vasca" }], "destination": "/casos/vasca/", "permanent": true, "preserveQueryParams": false },
-    { "source": "/", "has": [{ "type": "query", "key": "case", "value": "punch" }], "destination": "/casos/punch/", "permanent": true, "preserveQueryParams": false },
-    { "source": "/", "has": [{ "type": "query", "key": "case", "value": "brutta" }], "destination": "/casos/brutta/", "permanent": true, "preserveQueryParams": false },
-    { "source": "/", "has": [{ "type": "query", "key": "articles", "value": "all" }], "destination": "/articulos/", "permanent": true, "preserveQueryParams": false },
-    { "source": "/", "has": [{ "type": "query", "key": "article", "value": "004" }], "destination": "/articulos/rebranding-no-arregla-posicionamiento/", "permanent": true, "preserveQueryParams": false },
-    { "source": "/", "has": [{ "type": "query", "key": "article", "value": "003" }], "destination": "/articulos/deja-de-buscar-inspiracion-en-tu-categoria/", "permanent": true, "preserveQueryParams": false },
-    { "source": "/", "has": [{ "type": "query", "key": "article", "value": "002" }], "destination": "/articulos/por-que-las-marcas-se-vuelven-menos-interesantes-cuando-crecen/", "permanent": true, "preserveQueryParams": false },
-    { "source": "/", "has": [{ "type": "query", "key": "article", "value": "001" }], "destination": "/articulos/lo-que-las-marcas-pueden-aprender-del-wabi-sabi/", "permanent": true, "preserveQueryParams": false }
+    { "source": "/", "has": [{ "type": "query", "key": "case", "value": "agba" }], "destination": "/casos/agba/", "permanent": true },
+    { "source": "/", "has": [{ "type": "query", "key": "case", "value": "objet" }], "destination": "/casos/objet/", "permanent": true },
+    { "source": "/", "has": [{ "type": "query", "key": "case", "value": "stenox" }], "destination": "/casos/stenox/", "permanent": true },
+    { "source": "/", "has": [{ "type": "query", "key": "case", "value": "perrinos" }], "destination": "/casos/perrinos/", "permanent": true },
+    { "source": "/", "has": [{ "type": "query", "key": "case", "value": "vasca" }], "destination": "/casos/vasca/", "permanent": true },
+    { "source": "/", "has": [{ "type": "query", "key": "case", "value": "punch" }], "destination": "/casos/punch/", "permanent": true },
+    { "source": "/", "has": [{ "type": "query", "key": "case", "value": "brutta" }], "destination": "/casos/brutta/", "permanent": true },
+    { "source": "/", "has": [{ "type": "query", "key": "articles", "value": "all" }], "destination": "/articulos/", "permanent": true },
+    { "source": "/", "has": [{ "type": "query", "key": "article", "value": "004" }], "destination": "/articulos/rebranding-no-arregla-posicionamiento/", "permanent": true },
+    { "source": "/", "has": [{ "type": "query", "key": "article", "value": "003" }], "destination": "/articulos/deja-de-buscar-inspiracion-en-tu-categoria/", "permanent": true },
+    { "source": "/", "has": [{ "type": "query", "key": "article", "value": "002" }], "destination": "/articulos/por-que-las-marcas-se-vuelven-menos-interesantes-cuando-crecen/", "permanent": true },
+    { "source": "/", "has": [{ "type": "query", "key": "article", "value": "001" }], "destination": "/articulos/lo-que-las-marcas-pueden-aprender-del-wabi-sabi/", "permanent": true }
   ]
 }

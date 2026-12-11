@@ -1,5 +1,6 @@
 import { trackPageView } from "./analytics.js";
 import { articles } from "./articles.js";
+import { projectOrder, projects, siteSeo } from "./site-data.js";
 
 const header = document.querySelector("[data-header]");
 const modal = document.querySelector("[data-case-modal]");
@@ -15,22 +16,11 @@ const rotatingWord = document.querySelector("[data-rotating-word]");
 const rotatingWords = ["REALES", "POSIBLES", "MEJORES", "DURADERAS", "RELEVANTES", "ÚNICAS"];
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-const siteSeo = {
-  title: "The Prio Form | Branding, identidad visual, packaging y diseño web",
-  description:
-    "The Prio Form es un estudio independiente de branding que crea estrategia, identidad visual, packaging y diseño web para marcas ambiciosas.",
-  image: "/contact-prio-form.png",
-};
-
 document.documentElement.classList.add("motion-ready");
 
 const cases = {
   objet: {
-    title: "OBJET",
-    cover: "/casos/objet/PORTADA.jpg",
-    seoTitle: "OBJET | Identidad visual y e-commerce | The Prio Form",
-    seoDescription:
-      "Estrategia de marca, identidad visual y diseño de e-commerce para OBJET, una propuesta contemporánea de diseño de interiores.",
+    ...projects.objet,
     images: [
       "/casos/objet/OBJET_TPF-01.jpg",
       "/casos/objet/OBJET_TPF-02.jpg",
@@ -53,11 +43,7 @@ const cases = {
     ],
   },
   stenox: {
-    title: "STENOX",
-    cover: "/STENOX_PORTADA_CROP.jpg",
-    seoTitle: "STENOX | Branding para fintech | The Prio Form",
-    seoDescription:
-      "Estrategia de marca, identidad visual y dirección digital para STENOX, una plataforma moderna de inversión.",
+    ...projects.stenox,
     images: [
       "/STENOX_WEB-01.jpg",
       "/STENOX_WEB-02.jpg",
@@ -76,11 +62,7 @@ const cases = {
     ],
   },
   vasca: {
-    title: "VASCA",
-    cover: "/casos/vasca/VASCA_TPF-01.jpg",
-    seoTitle: "VASCA | Branding y packaging gastronómico | The Prio Form",
-    seoDescription:
-      "Estrategia de marca, identidad visual y diseño de packaging para VASCA, una marca contemporánea de pastelería vasca.",
+    ...projects.vasca,
     images: [
       "/casos/vasca/VASCA_TPF-01.jpg",
       "/casos/vasca/VASCA_TPF-02.jpg",
@@ -103,11 +85,7 @@ const cases = {
     ],
   },
   punch: {
-    title: "PUNCH",
-    cover: "/casos/punch/PUNCH_TPF-01.jpg",
-    seoTitle: "PUNCH | Branding y packaging para cold brew | The Prio Form",
-    seoDescription:
-      "Estrategia de marca, identidad visual y diseño de packaging para PUNCH, una marca de cold brew con una actitud directa y enérgica.",
+    ...projects.punch,
     images: [
       "/casos/punch/PUNCH_TPF-01.jpg",
       "/casos/punch/PUNCH_TPF-02.jpg",
@@ -126,11 +104,7 @@ const cases = {
     ],
   },
   perrinos: {
-    title: "PERRINOS",
-    cover: "/casos/perrinos/PERRINOS_TPF-01.jpg",
-    seoTitle: "PERRINOS | Branding para hotel y spa canino | The Prio Form",
-    seoDescription:
-      "Estrategia de marca, identidad visual y diseño de experiencia para PERRINOS, un hotel y spa para perros.",
+    ...projects.perrinos,
     images: [
       "/casos/perrinos/PERRINOS_TPF-01.jpg",
       "/casos/perrinos/PERRINOS_TPF-02.jpg",
@@ -152,11 +126,7 @@ const cases = {
     ],
   },
   brutta: {
-    title: "BRUTTA",
-    cover: "/casos/brutta/BRUTTA_TPF-17.jpg",
-    seoTitle: "BRUTTA | Branding gastronómico | The Prio Form",
-    seoDescription:
-      "Naming, estrategia de marca e identidad visual para BRUTTA, una propuesta de sándwiches de focaccia con una mirada propia.",
+    ...projects.brutta,
     images: [
       "/casos/brutta/BRUTTA_TPF-01.jpg",
       "/casos/brutta/BRUTTA_TPF-02.jpg",
@@ -178,11 +148,7 @@ const cases = {
     ],
   },
   agba: {
-    title: "AGBA",
-    cover: "/casos/agba/PORTADA.jpg",
-    seoTitle: "AGBA | Identidad visual y estrategia de marca | The Prio Form",
-    seoDescription:
-      "Estrategia de marca, identidad visual y diseño de campaña para AGBA.",
+    ...projects.agba,
     images: [
       "/casos/agba/AGBA_TPF-01.jpg",
       "/casos/agba/AGBA_TPF-02.jpg",
@@ -207,7 +173,7 @@ const cases = {
   },
 };
 
-const caseOrder = ["agba", "objet", "stenox", "perrinos", "vasca", "punch", "brutta"];
+const caseOrder = projectOrder;
 
 function setMetaContent(selector, content) {
   const meta = document.querySelector(selector);
@@ -216,11 +182,7 @@ function setMetaContent(selector, content) {
 
 function updateSeo(caseId = null) {
   const item = caseId ? cases[caseId] : null;
-  const url = new URL("https://www.weareprio.com/");
-
-  if (caseId) {
-    url.searchParams.set("case", caseId);
-  }
+  const url = new URL(caseId ? `/casos/${caseId}/` : "/", siteSeo.origin);
 
   const pageTitle = item?.seoTitle || siteSeo.title;
   const pageDescription = item?.seoDescription || siteSeo.description;
@@ -248,8 +210,7 @@ function updateArticleSeo(article) {
     return;
   }
 
-  const url = new URL("https://www.weareprio.com/");
-  url.searchParams.set("article", article.number);
+  const url = new URL(`/articulos/${article.slug}/`, siteSeo.origin);
   const pageTitle = `${article.title} | The Prio Form`;
   const pageImage = new URL(article.cover, url.origin).href;
 
@@ -269,8 +230,7 @@ function updateArticleSeo(article) {
 }
 
 function updateArticlesSeo() {
-  const url = new URL("https://www.weareprio.com/");
-  url.searchParams.set("articles", "all");
+  const url = new URL("/articulos/", siteSeo.origin);
   const pageTitle = "Artículos | The Prio Form";
   const pageDescription =
     "Ideas sobre estrategia, identidad y sistemas de marca escritas por The Prio Form.";
@@ -478,7 +438,10 @@ function splitTextIntoWords(element) {
     textNode.replaceWith(fragment);
   });
 
-  element.setAttribute("aria-label", originalText);
+  const accessibleText = document.createElement("span");
+  accessibleText.className = "sr-only";
+  accessibleText.textContent = originalText;
+  element.prepend(accessibleText);
   return [...element.querySelectorAll(".scroll-word")];
 }
 
@@ -619,45 +582,42 @@ function syncHeader() {
 }
 
 function getCaseUrl(caseId) {
-  const url = new URL(window.location.href);
-  url.searchParams.set("case", caseId);
-  url.searchParams.delete("article");
-  url.searchParams.delete("articles");
-  url.hash = "";
-  return url;
+  return new URL(`/casos/${caseId}/`, window.location.origin);
 }
 
 function getArticleUrl(articleNumber) {
-  const url = new URL(window.location.href);
-  url.searchParams.set("article", articleNumber);
-  url.searchParams.delete("case");
-  url.searchParams.delete("articles");
-  url.hash = "";
-  return url;
+  const article = articles.find((item) => item.number === articleNumber);
+  return new URL(article ? `/articulos/${article.slug}/` : "/articulos/", window.location.origin);
 }
 
 function getArticlesUrl() {
-  const url = new URL(window.location.href);
-  url.searchParams.set("articles", "all");
-  url.searchParams.delete("case");
-  url.searchParams.delete("article");
-  url.hash = "";
-  return url;
+  return new URL("/articulos/", window.location.origin);
 }
 
 function getCurrentCaseId() {
+  const routeMatch = window.location.pathname.match(/^\/casos\/([^/]+)\/?$/);
+  if (routeMatch && cases[routeMatch[1]]) return routeMatch[1];
+
   const params = new URLSearchParams(window.location.search);
   const caseId = params.get("case");
   return cases[caseId] ? caseId : null;
 }
 
 function getCurrentArticleNumber() {
+  const routeMatch = window.location.pathname.match(/^\/articulos\/([^/]+)\/?$/);
+  if (routeMatch) {
+    const article = articles.find((item) => item.slug === routeMatch[1]);
+    if (article) return article.number;
+  }
+
   const params = new URLSearchParams(window.location.search);
   const articleNumber = params.get("article");
   return articles.some((article) => article.number === articleNumber) ? articleNumber : null;
 }
 
 function isArticlesIndexOpen() {
+  if (/^\/articulos\/?$/.test(window.location.pathname)) return true;
+
   const params = new URLSearchParams(window.location.search);
   return params.get("articles") === "all";
 }
@@ -675,25 +635,15 @@ function setArticlesUrl() {
 }
 
 function clearCaseUrl() {
-  const url = new URL(window.location.href);
-  url.searchParams.delete("case");
-  window.history.pushState({}, "", url);
+  window.history.pushState({}, "", "/");
 }
 
 function clearArticleUrl() {
-  const url = new URL(window.location.href);
-  url.searchParams.delete("article");
-  url.searchParams.set("articles", "all");
-  url.hash = "";
-  window.history.pushState({}, "", url);
+  window.history.pushState({}, "", getArticlesUrl());
 }
 
 function clearArticlesUrl() {
-  const url = new URL(window.location.href);
-  url.searchParams.delete("articles");
-  url.searchParams.delete("article");
-  url.hash = "";
-  window.history.pushState({}, "", url);
+  window.history.pushState({}, "", "/");
 }
 
 function buildArticlePage(article) {
@@ -922,6 +872,16 @@ setupHomeReel();
 const initialArticleNumber = getCurrentArticleNumber();
 const initialArticlesIndexOpen = isArticlesIndexOpen();
 const initialCaseId = getCurrentCaseId();
+const initialParams = new URLSearchParams(window.location.search);
+
+if (initialArticleNumber && initialParams.has("article")) {
+  window.history.replaceState({ articleNumber: initialArticleNumber }, "", getArticleUrl(initialArticleNumber));
+} else if (initialCaseId && initialParams.has("case")) {
+  window.history.replaceState({ caseId: initialCaseId }, "", getCaseUrl(initialCaseId));
+} else if (initialArticlesIndexOpen && initialParams.has("articles")) {
+  window.history.replaceState({ articles: true }, "", getArticlesUrl());
+}
+
 if (initialArticleNumber) {
   openArticle(initialArticleNumber, false);
 } else if (initialArticlesIndexOpen) {

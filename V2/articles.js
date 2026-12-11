@@ -1,6 +1,8 @@
 export const articles = [
   {
     number: "004",
+    slug: "rebranding-no-arregla-posicionamiento",
+    published: "2026-11-12",
     date: "12 NOV 2026",
     title: "UN REBRANDING NO ARREGLA UN PROBLEMA DE POSICIONAMIENTO.",
     summary:
@@ -56,6 +58,8 @@ export const articles = [
   },
   {
     number: "003",
+    slug: "deja-de-buscar-inspiracion-en-tu-categoria",
+    published: "2026-10-11",
     date: "11 OCT 2026",
     title: "DEJÁ DE BUSCAR INSPIRACIÓN DENTRO DE TU CATEGORÍA.",
     summary:
@@ -104,6 +108,8 @@ export const articles = [
   },
   {
     number: "002",
+    slug: "por-que-las-marcas-se-vuelven-menos-interesantes-cuando-crecen",
+    published: "2026-09-15",
     date: "15 SEP 2026",
     title: "POR QUÉ LAS MARCAS SE VUELVEN MENOS INTERESANTES CUANDO CRECEN.",
     summary:
@@ -158,6 +164,8 @@ export const articles = [
   },
   {
     number: "001",
+    slug: "lo-que-las-marcas-pueden-aprender-del-wabi-sabi",
+    published: "2026-09-07",
     date: "07 SEP 2026",
     title: "LO QUE LAS MARCAS PUEDEN APRENDER DEL WABI-SABI.",
     summary:

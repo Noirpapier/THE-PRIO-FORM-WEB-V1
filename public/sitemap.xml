@@ -2,42 +2,67 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.weareprio.com/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.weareprio.com/?case=objet</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://www.weareprio.com/casos/agba/</loc>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.weareprio.com/?case=stenox</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://www.weareprio.com/casos/objet/</loc>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.weareprio.com/?case=perrinos</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://www.weareprio.com/casos/stenox/</loc>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.weareprio.com/?case=vasca</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://www.weareprio.com/casos/perrinos/</loc>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.weareprio.com/?case=punch</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://www.weareprio.com/casos/vasca/</loc>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.weareprio.com/?case=brutta</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://www.weareprio.com/casos/punch/</loc>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.weareprio.com/?case=agba</loc>
-    <lastmod>2026-11-26</lastmod>
+    <loc>https://www.weareprio.com/casos/brutta/</loc>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.weareprio.com/articulos/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.weareprio.com/articulos/rebranding-no-arregla-posicionamiento/</loc>
+    <lastmod>2026-11-12</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.weareprio.com/articulos/deja-de-buscar-inspiracion-en-tu-categoria/</loc>
+    <lastmod>2026-10-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.weareprio.com/articulos/por-que-las-marcas-se-vuelven-menos-interesantes-cuando-crecen/</loc>
+    <lastmod>2026-09-15</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.weareprio.com/articulos/lo-que-las-marcas-pueden-aprender-del-wabi-sabi/</loc>
+    <lastmod>2026-09-07</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>

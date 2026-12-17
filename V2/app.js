@@ -556,25 +556,35 @@ function setupHomeReel() {
 
   reel.muted = true;
   reel.defaultMuted = true;
-  reel.loop = true;
   reel.playsInline = true;
+  reel.pause();
 
-  function ensurePlayback() {
-    if (!reel.paused) return;
-    reel.play().catch(() => {});
+  let ticking = false;
+
+  function updateReelFrame() {
+    ticking = false;
+    if (!Number.isFinite(reel.duration) || reel.duration <= 0) return;
+
+    const rect = reel.parentElement.getBoundingClientRect();
+    const travel = window.innerHeight + rect.height;
+    const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / travel));
+    const targetTime = progress * Math.max(0, reel.duration - 0.04);
+
+    if (Math.abs(reel.currentTime - targetTime) > 0.01) {
+      reel.currentTime = targetTime;
+    }
   }
 
-  reel.addEventListener("canplay", ensurePlayback);
-  reel.addEventListener("pause", () => {
-    if (!document.hidden && !reel.ended) {
-      window.requestAnimationFrame(ensurePlayback);
-    }
-  });
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) ensurePlayback();
-  });
-  window.addEventListener("focus", ensurePlayback);
-  ensurePlayback();
+  function requestReelFrame() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(updateReelFrame);
+  }
+
+  reel.addEventListener("loadedmetadata", updateReelFrame);
+  window.addEventListener("scroll", requestReelFrame, { passive: true });
+  window.addEventListener("resize", requestReelFrame);
+  updateReelFrame();
 }
 
 function syncHeader() {

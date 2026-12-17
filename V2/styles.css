@@ -162,23 +162,6 @@ img {
   padding: 108px clamp(20px, 3vw, 48px) 30px;
 }
 
-.hero-glow {
-  position: absolute;
-  width: min(62vw, 760px);
-  aspect-ratio: 1;
-  left: 50%;
-  top: 47%;
-  transform: translate(-50%, -50%);
-  border-radius: 44% 56% 63% 37% / 38% 58% 42% 62%;
-  background:
-    radial-gradient(circle at 52% 46%, rgba(255, 255, 255, 0.72), transparent 28%),
-    radial-gradient(circle at 45% 50%, rgba(255, 51, 0, 0.9), transparent 48%),
-    radial-gradient(circle at 58% 42%, rgba(253, 216, 53, 0.54), transparent 42%);
-  filter: blur(64px);
-  pointer-events: none;
-  animation: glowFloat 12s ease-in-out infinite;
-}
-
 .home-reel {
   width: 100%;
   overflow: hidden;
@@ -193,29 +176,6 @@ img {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   pointer-events: none;
-}
-
-@keyframes glowFloat {
-  0%,
-  100% {
-    border-radius: 44% 56% 63% 37% / 38% 58% 42% 62%;
-    transform: translate(-50%, -50%) scale(1, 1) rotate(0deg) skew(0deg, 0deg);
-  }
-
-  22% {
-    border-radius: 76% 24% 36% 64% / 34% 24% 76% 66%;
-    transform: translate(calc(-50% + 34px), calc(-50% - 22px)) scale(1.18, 0.86) rotate(6deg) skew(7deg, -3deg);
-  }
-
-  48% {
-    border-radius: 28% 72% 82% 18% / 70% 38% 62% 30%;
-    transform: translate(calc(-50% + 2px), calc(-50% + 24px)) scale(0.88, 1.2) rotate(-7deg) skew(-6deg, 5deg);
-  }
-
-  74% {
-    border-radius: 70% 30% 20% 80% / 28% 78% 22% 72%;
-    transform: translate(calc(-50% - 32px), calc(-50% + 8px)) scale(1.22, 0.9) rotate(5deg) skew(6deg, 4deg);
-  }
 }
 
 .hero-kicker,
@@ -1141,7 +1101,6 @@ img {
     scroll-behavior: auto;
   }
 
-  .hero-glow,
   .rotating-word {
     animation: none;
     transition: none;
